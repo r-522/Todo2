@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>かんたんTodoリスト</title>
+  </head>
+  <body>
+    <h1>Todoリスト</h1>
+
+    <p>やることを入力して「追加」を押してください。</p>
+
+    <input id="todoInput" type="text" placeholder="例: 牛乳を買う" />
+    <button id="addButton">追加</button>
+
+    <ul id="todoList"></ul>
+
+    <script>
+      // HTML要素を取得します
+      const todoInput = document.getElementById("todoInput");
+      const addButton = document.getElementById("addButton");
+      const todoList = document.getElementById("todoList");
+
+      // 「追加」ボタンを押したときの処理
+      addButton.addEventListener("click", addTodo);
+
+      // Enterキーを押したときも追加できるようにする
+      todoInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          addTodo();
+        }
+      });
+
+      // Todoを追加する関数
+      function addTodo() {
+        const text = todoInput.value.trim();
+
+        // 空文字の場合は追加しない
+        if (text === "") {
+          alert("やることを入力してください");
+          return;
+        }
+
+        // <li>を作る
+        const li = document.createElement("li");
+
+        // Todo本文を表示する<span>
+        const todoText = document.createElement("span");
+        todoText.textContent = text;
+
+        // 完了ボタン
+        const doneButton = document.createElement("button");
+        doneButton.textContent = "完了";
+        doneButton.addEventListener("click", function () {
+          // 完了した項目に取り消し線を付ける
+          if (todoText.style.textDecoration === "line-through") {
+            todoText.style.textDecoration = "none";
+          } else {
+            todoText.style.textDecoration = "line-through";
+          }
+        });
+
+        // 削除ボタン
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "削除";
+        deleteButton.addEventListener("click", function () {
+          todoList.removeChild(li);
+        });
+
+        // li に要素を入れる
+        li.appendChild(todoText);
+        li.appendChild(document.createTextNode(" "));
+        li.appendChild(doneButton);
+        li.appendChild(document.createTextNode(" "));
+        li.appendChild(deleteButton);
+
+        // ul に li を追加
+        todoList.appendChild(li);
+
+        // 入力欄を空にして、カーソルを戻す
+        todoInput.value = "";
+        todoInput.focus();
+      }
+    </script>
+  </body>
+</html>
